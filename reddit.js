@@ -1,14 +1,23 @@
 const axios = require('axios');
 
-const BASE = 'https://www.reddit.com';
+// Use old.reddit.com — much less aggressive blocking than www.reddit.com
+const BASE = 'https://old.reddit.com';
 
 const headers = {
-  'User-Agent': 'RedditAPIWrapper/1.0 (by /u/apiwrapper)',
-  'Accept': 'application/json',
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+  'Accept': 'application/json, text/html, */*',
+  'Accept-Language': 'en-US,en;q=0.9',
+  'Accept-Encoding': 'gzip, deflate, br',
+  'Connection': 'keep-alive',
+  'Cache-Control': 'no-cache',
 };
 
 async function get(url) {
-  const res = await axios.get(url, { headers, timeout: 10000 });
+  const res = await axios.get(url, {
+    headers,
+    timeout: 15000,
+    maxRedirects: 5,
+  });
   return res.data;
 }
 
